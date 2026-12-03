@@ -91,8 +91,9 @@ class PlatformTile(
 
     fun updateFromState(state: Bundle) {
         activeState.value = state.getBoolean("active", false)
-        val newLabel = AxPlatformClient.getLabel(state)
-        if (!newLabel.isNullOrBlank()) labelState.value = newLabel
+        // Keep the label from the app's own resources: the Ax platform reports
+        // English names for some features (e.g. "Smart Pixels"), which would
+        // ignore the UI language.
     }
 }
 
