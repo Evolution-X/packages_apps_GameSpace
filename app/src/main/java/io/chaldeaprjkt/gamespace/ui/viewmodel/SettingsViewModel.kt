@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import io.chaldeaprjkt.gamespace.R
 import io.chaldeaprjkt.gamespace.data.AppSettings
 import io.chaldeaprjkt.gamespace.data.SystemSettings
 import io.chaldeaprjkt.gamespace.data.UserGame
@@ -183,7 +184,11 @@ class SettingsViewModel @Inject constructor(
         loadRegisteredGames()
     }
 
-    val gameModeOptions = listOf(1 to "Standard", 2 to "Performance", 3 to "Battery")
+    val gameModeOptions = listOf(
+        1 to R.string.game_mode_standard,
+        2 to R.string.game_mode_performance,
+        3 to R.string.game_mode_battery
+    )
 
     val angleFeatureAvailable: Boolean
         get() = gameModeUtils.findAnglePackage()?.isEnabled == true && gameModeUtils.isVulkanSupported()
@@ -195,8 +200,8 @@ class SettingsViewModel @Inject constructor(
     }
 
     val angleDriverOptions = listOf(
-        GameModeUtils.DRIVER_CHOICE_DEFAULT to "Default",
-        GameModeUtils.DRIVER_CHOICE_ANGLE to "ANGLE",
-        GameModeUtils.DRIVER_CHOICE_NATIVE to "Native"
+        GameModeUtils.DRIVER_CHOICE_DEFAULT to R.string.angle_driver_default,
+        GameModeUtils.DRIVER_CHOICE_ANGLE to R.string.angle_driver_angle,
+        GameModeUtils.DRIVER_CHOICE_NATIVE to R.string.angle_driver_native
     )
 }

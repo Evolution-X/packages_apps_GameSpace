@@ -151,4 +151,12 @@
     <!-- Pulse bass haptics -->
     <string name="pulse_bass_haptics_disabled_title">禁用脉冲低音触觉</string>
     <string name="pulse_bass_haptics_disabled_summary">如果启用，则自动禁用脉冲低音触觉反馈</string>
+    <string name="game_mode_standard">标准</string>
+    <string name="refresh_rate_lock_title">刷新率锁定</string>
+    <string name="refresh_rate_lock_entry"><xliff:g id="rate" example="120">%1$d</xliff:g> Hz</string>
+    <string name="refresh_rate_lock_none">不锁定</string>
+    <string name="tile_refresh_rate_lock">刷新率</string>
+    <string name="angle_driver_default">默认</string>
+    <string name="angle_driver_angle">ANGLE</string>
+    <string name="angle_driver_native">原生</string>
 </resources>

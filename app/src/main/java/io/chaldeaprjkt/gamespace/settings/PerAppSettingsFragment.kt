@@ -64,7 +64,7 @@ class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
         // Game mode picker — entries supplied dynamically by the ViewModel
         findPreference<ListPreference>(PREF_PREFERRED_MODE)?.apply {
             val opts = viewModel.gameModeOptions
-            entries = opts.map { it.second }.toTypedArray()
+            entries = opts.map { getString(it.second) }.toTypedArray()
             entryValues = opts.map { it.first.toString() }.toTypedArray()
             value = viewModel.preferredMode.toString()
             onPreferenceChangeListener = this@PerAppSettingsFragment
@@ -76,7 +76,7 @@ class PerAppSettingsFragment : Hilt_PerAppSettingsFragment(),
                 return@apply
             }
             val opts = viewModel.angleDriverOptions
-            entries = opts.map { it.second }.toTypedArray()
+            entries = opts.map { getString(it.second) }.toTypedArray()
             entryValues = opts.map { it.first }.toTypedArray()
             value = viewModel.angleDriverChoice
             onPreferenceChangeListener = this@PerAppSettingsFragment
