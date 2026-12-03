@@ -53,9 +53,9 @@ class PerAppSettingsViewModel @Inject constructor(
         private set
 
     val gameModeOptions = listOf(
-        1 to "Standard",
-        2 to "Performance",
-        3 to "Battery"
+        1 to R.string.game_mode_standard,
+        2 to R.string.game_mode_performance,
+        3 to R.string.game_mode_battery
     )
 
     fun loadGame(pkg: String) {
@@ -87,9 +87,9 @@ class PerAppSettingsViewModel @Inject constructor(
     }
 
     val angleDriverOptions = listOf(
-        GameModeUtils.DRIVER_CHOICE_DEFAULT to "Default",
-        GameModeUtils.DRIVER_CHOICE_ANGLE to "ANGLE",
-        GameModeUtils.DRIVER_CHOICE_NATIVE to "Native"
+        GameModeUtils.DRIVER_CHOICE_DEFAULT to R.string.angle_driver_default,
+        GameModeUtils.DRIVER_CHOICE_ANGLE to R.string.angle_driver_angle,
+        GameModeUtils.DRIVER_CHOICE_NATIVE to R.string.angle_driver_native
     )
 
     fun updateAngleDriverChoice(choice: String) {
