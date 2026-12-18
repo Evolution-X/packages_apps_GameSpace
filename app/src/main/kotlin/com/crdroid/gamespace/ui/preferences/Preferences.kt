@@ -7,15 +7,9 @@
 
 package com.crdroid.gamespace.ui.preferences
 
-import android.database.ContentObserver
 import android.graphics.drawable.Drawable
-import android.os.Handler
-import android.os.Looper
-import android.os.UserHandle
-import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import androidx.annotation.DrawableRes
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -63,11 +57,9 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -80,7 +72,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -89,7 +80,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
-import com.android.crdroid.utils.IconTinterUtils
 import com.crdroid.gamespace.R
 import com.crdroid.gamespace.ui.theme.GameSpaceIcon
 import com.crdroid.gamespace.ui.theme.GameSpaceTextButton
@@ -165,7 +155,7 @@ fun SettingsScaffold(
             )
         },
         contentWindowInsets = WindowInsets.safeDrawing,
-        content = { padding -> ProvideIconStyle { content(padding) } },
+        content = content,
     )
 }
 
@@ -213,54 +203,22 @@ fun PreferenceGroup(title: String? = null, content: PreferenceGroupScope.() -> U
     }
 }
 
-private val IconStyleKeys = listOf(
-    "settings_icon_style",
-    "settings_icon_random_colors",
-    "settings_icon_corner_style",
-)
-
-private val LocalIconStyleVersion = compositionLocalOf { 0 }
-
 @Composable
-private fun ProvideIconStyle(content: @Composable () -> Unit) {
-    val context = LocalContext.current
-    var version by remember { mutableIntStateOf(0) }
-    DisposableEffect(context) {
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) {
-                version++
-            }
-        }
-        IconStyleKeys.forEach {
-            context.contentResolver.registerContentObserver(
-                Settings.System.getUriFor(it), false, observer, UserHandle.USER_CURRENT
-            )
-        }
-        onDispose { context.contentResolver.unregisterContentObserver(observer) }
-    }
-    CompositionLocalProvider(LocalIconStyleVersion provides version, content = content)
-}
-
-// Follows the icon style picked for Settings, keyed like a preference for stable colors
-@Composable
-fun PreferenceIcon(@DrawableRes icon: Int, enabled: Boolean = true, key: String? = null) {
-    val context = LocalContext.current
-    val version = LocalIconStyleVersion.current
-    val bitmap = remember(icon, key, version) {
-        AppCompatResources.getDrawable(context, icon)?.let { source ->
-            val tinted = IconTinterUtils.tintDrawable(
-                source, key ?: context.resources.getResourceEntryName(icon), context
-            ) ?: source
-            tinted.toBitmap().asImageBitmap()
-        }
-    }
+fun PreferenceIcon(@DrawableRes icon: Int, enabled: Boolean = true) {
     Box(
         modifier = Modifier
             .size(40.dp)
-            .alpha(if (enabled) 1f else DISABLED_ALPHA),
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
     ) {
-        if (bitmap != null) Image(bitmap = bitmap, contentDescription = null)
+        GameSpaceIcon(
+            id = icon,
+            contentDescription = null,
+            modifier = Modifier.size(24.dp),
+            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
     }
 }
 
