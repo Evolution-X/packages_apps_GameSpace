@@ -228,6 +228,7 @@ fun GamePanelCard(
             .heightIn(max = resolvedMaxHeight),
         shape = PanelShape,
         color = LocalOverlayColors.current.panel,
+        contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, LocalOverlayColors.current.edge),
     ) {
         AnimatedContent(
