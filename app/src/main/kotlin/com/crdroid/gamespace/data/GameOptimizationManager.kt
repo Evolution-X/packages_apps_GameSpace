@@ -68,14 +68,17 @@ class GameOptimizationManager @Inject constructor(
                 info.pkgList?.contains(exclude) != true
         }
         if (targets.isEmpty()) return 0L
-        val pssKb = runCatching {
-            activityManager.getProcessMemoryInfo(targets.map { it.pid }.toIntArray())
-                .sumOf { it.totalPss.toLong() }
-        }.getOrDefault(0L)
+        // Don't sum up the PSS of the targets, reading it takes seconds with many cached apps
+        val availableBefore = activityManager.availableMemory()
         targets.flatMap { it.pkgList.orEmpty().asList() }.distinct()
             .forEach { activityManager.killBackgroundProcesses(it) }
-        return pssKb * 1024
+        // The processes are still exiting at this point, callers run on a worker thread
+        Thread.sleep(MEMORY_SETTLE_MS)
+        return (activityManager.availableMemory() - availableBefore).coerceAtLeast(0L)
     }
+
+    private fun ActivityManager.availableMemory(): Long =
+        ActivityManager.MemoryInfo().also { getMemoryInfo(it) }.availMem
 
     // Clearing also drops shader and code caches, so only do it when storage is actually low
     private fun optimizeGameCache(packageName: String) {
@@ -100,6 +103,7 @@ class GameOptimizationManager @Inject constructor(
         private const val TAG = "GameOptimization"
         private const val KEY_MEMORY_MANAGEMENT = "memory_management"
         private const val KEY_CACHE_MANAGEMENT = "cache_management"
+        private const val MEMORY_SETTLE_MS = 1000L
         private const val CACHE_THRESHOLD = 100 * 1024 * 1024L
     }
 }
