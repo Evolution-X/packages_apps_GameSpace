@@ -87,7 +87,8 @@ class SettingsViewModel @Inject constructor(
     private val _bypassCharge = MutableStateFlow(systemSettings.bypassChargeEnabled)
     val bypassCharge = _bypassCharge.asStateFlow()
 
-    val bypassChargeSupported = Build.MANUFACTURER.equals("Google", ignoreCase = true) ||
+    val bypassChargeSupported = systemSettings.isBypassChargeSupported ||
+            Build.MANUFACTURER.equals("Google", ignoreCase = true) ||
             SystemProperties.getBoolean("persist.sys.battery_bypass_supported", false)
 
     val fastChargeSupported = systemSettings.isFastChargeSupported

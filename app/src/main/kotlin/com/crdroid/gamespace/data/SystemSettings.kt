@@ -117,6 +117,9 @@ class SystemSettings @Inject constructor(
             runCatching { health?.setFastChargeMode(value) }
         }
 
+    val isBypassChargeSupported: Boolean
+        get() = runCatching { health?.isBypassChargingSupported == true }.getOrDefault(false)
+
     var bypassChargeEnabled
         get() =
             Settings.System.getIntForUser(
