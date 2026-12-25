@@ -33,7 +33,13 @@ class DanmakuServiceListener : NotificationListenerService() {
 
     override fun onListenerConnected() {
         super.onListenerConnected()
-        getActiveNotifications()?.forEach { sbn ->
+        // Leaving the game can unregister the listener before this runs.
+        val active = try {
+            getActiveNotifications()
+        } catch (e: SecurityException) {
+            return
+        }
+        active?.forEach { sbn ->
             if (sbn.isClearable && !sbn.isOngoing) {
                 val danmakuText = extractDanmakuText(sbn)
                 if (danmakuText.isNotBlank()) {
